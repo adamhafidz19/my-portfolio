@@ -73,7 +73,7 @@ export function PortfolioContent({ dictionary }: { dictionary: Dictionary }) {
                       src="/images/profile-picture.jpeg"
                       alt={resumeData.personal.name}
                       fill
-                      className="object-cover object-center"
+                      className="object-cover object-bottom"
                       priority
                       sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
                       unoptimized

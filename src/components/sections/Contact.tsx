@@ -225,13 +225,15 @@ export function Contact({ dictionary }: { dictionary: Dictionary }) {
 
             <div className="relative">
               <div className="flex items-center gap-4 pr-8 sm:gap-5">
-                <Image
-                  src="/images/passport-picture.jpg"
-                  alt={personal.name}
-                  width={100}
-                  height={100}
-                  className="shrink-0 size-16 rounded-full bg-linear-to-br from-red-500 via-primary-500 to-pink-500 p-[2.5px] object-cover object-[center_15%] sm:size-18"
-                />
+                <div className="flex aspect-square shrink-0 items-center justify-center rounded-full bg-linear-to-br from-red-500 via-primary-500 to-pink-500 p-[2.5px]">
+                  <Image
+                    src="/images/passport-picture.jpeg"
+                    alt={personal.name}
+                    width={100}
+                    height={100}
+                    className="aspect-square size-16 sm:size-18 rounded-full object-cover"
+                  />
+                </div>
 
                 <div className="min-w-0">
                   <div className="mb-1.5 flex items-center gap-2">
