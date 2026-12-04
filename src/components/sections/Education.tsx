@@ -1,6 +1,6 @@
 "use client";
 
-import Image from "next/image";
+import ExportedImage from "next-image-export-optimizer";
 import { useState } from "react";
 import {
   GraduationCap,
@@ -24,13 +24,12 @@ function EducationCard({ item }: { item: Education }) {
       */}
       <div className="absolute -top-10 left-1/2 flex h-20 w-20 -translate-x-1/2 items-center justify-center overflow-hidden rounded-full md:rounded-2xl border-4 border-black/10 bg-white shadow-sm md:hidden dark:border-white/10 dark:bg-zinc-900">
         {item.logo ? (
-          <Image
+          <ExportedImage
             src={item.logo}
             alt={`${item.institution} logo`}
             width={80}
             height={80}
             className="h-full w-full object-contain p-2"
-            unoptimized
           />
         ) : (
           <Building2 className="h-8 w-8 text-zinc-400" />
@@ -73,13 +72,12 @@ function EducationCard({ item }: { item: Education }) {
         */}
         <div className="hidden h-16 w-16 shrink-0 items-center justify-center overflow-hidden rounded-2xl border border-black/5 bg-white shadow md:flex dark:border-white/10 dark:bg-zinc-900">
           {item.logo ? (
-            <Image
+            <ExportedImage
               src={item.logo}
               alt={`${item.institution} logo`}
               width={64}
               height={64}
               className="h-full w-full object-contain p-1.5"
-              unoptimized
             />
           ) : (
             <Building2 className="h-6 w-6 text-zinc-400" />
@@ -91,17 +89,18 @@ function EducationCard({ item }: { item: Education }) {
         <hr className="my-6 border-black/10 dark:border-white/10" />
 
         {/* Action Bar / Toggle */}
-        <div className="flex items-center justify-between">
+        <div className="flex min-h-10 items-center justify-between">
           <span className="text-sm font-medium text-zinc-500 dark:text-zinc-400">
             {hasDetails ? `${details.length} Details` : "No Details"}
           </span>
 
           <div className="flex gap-2">
-            <button className="flex h-10 w-10"></button>
-
             {hasDetails && (
               <button
+                type="button"
                 onClick={() => setIsExpanded(!isExpanded)}
+                aria-label={isExpanded ? "Hide details" : "Show details"}
+                aria-expanded={isExpanded}
                 className="flex h-10 w-10 items-center justify-center rounded-full bg-black/5 text-zinc-500 transition-colors hover:bg-black/10 hover:text-zinc-900 dark:bg-white/5 dark:text-zinc-400 dark:hover:bg-white/10 dark:hover:text-white"
               >
                 <ChevronDown

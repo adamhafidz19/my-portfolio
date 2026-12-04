@@ -16,15 +16,9 @@
     "contact": "Merealisasikan Idea kepada Solusi Digital"
   },
   "ui": {
-    "viewProject": "Lihat projek",
-    "viewSource": "Kod sumber",
-    "present": "Kini",
     "getInTouch": "Hubungi saya",
     "downloadResume": "Lihat resume",
-    "callMe": "Hubungi saya",
     "switchLanguage": "Switch to English",
-    "toggleTheme": "Tukar tema warna",
-    "available": "Terbuka untuk peluang frontend",
-    "projectContribution": "Sumbangan utama"
+    "toggleTheme": "Tukar tema warna"
   }
 }

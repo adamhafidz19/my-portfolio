@@ -18,8 +18,9 @@ export function LangSwitch({ locale, label }: { locale: Locale; label: string })
   return (
     <Link
       href={targetPath || `/${targetLocale}`}
+      prefetch={false}
       className="flex h-10 items-center gap-1.5 rounded-xl border border-black/10 bg-white/60 px-3 text-sm font-semibold uppercase tracking-widest text-zinc-700 transition hover:border-primary-600 hover:text-primary-600 dark:border-white/10 dark:bg-white/5 dark:text-zinc-200"
-      aria-label={label}
+      aria-label={`${targetLocale.toUpperCase()}: ${label}`}
     >
       <Globe size={16} />
       {targetLocale}

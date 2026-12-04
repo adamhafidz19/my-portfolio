@@ -17,6 +17,14 @@
 /.next/
 /out/
 
+# next-image-export-optimizer generated assets
+/public/images/**/nextImageExportOptimizer/
+/public/images/next-image-export-optimizer-hashes.json
+/public/nextImageExportOptimizer/
+
+# lighthouse reports
+/.lighthouse/
+
 # production
 /build
 

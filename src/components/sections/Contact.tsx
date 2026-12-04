@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import Image from "next/image";
 import {
   ArrowUpRight,
   Download,
@@ -15,6 +14,7 @@ import {
 import type { Dictionary } from "@/dictionaries";
 import { resumeData } from "@/data/resumeData";
 import { ContactRow } from "@/components/ui/ContactRow";
+import ExportedImage from "next-image-export-optimizer";
 
 const { personal } = resumeData;
 
@@ -226,7 +226,7 @@ export function Contact({ dictionary }: { dictionary: Dictionary }) {
             <div className="relative">
               <div className="flex items-center gap-4 pr-8 sm:gap-5">
                 <div className="flex aspect-square shrink-0 items-center justify-center rounded-full bg-linear-to-br from-red-500 via-primary-500 to-pink-500 p-[2.5px]">
-                  <Image
+                  <ExportedImage
                     src="/images/passport-picture.jpeg"
                     alt={personal.name}
                     width={100}
