@@ -1,4 +1,4 @@
-import Image from "next/image";
+import ExportedImage from "next-image-export-optimizer";
 import { ArrowDown, FileText } from "lucide-react";
 import { About } from "@/components/sections/About";
 import { Contact } from "@/components/sections/Contact";
@@ -11,7 +11,6 @@ import type { Dictionary } from "@/dictionaries";
 export function PortfolioContent({ dictionary }: { dictionary: Dictionary }) {
   return (
     <>
-      {/* <section className="content-shell flex min-h-[calc(100svh-4.5rem)] items-center py-16 sm:py-24"> */}
       <section className="content-shell flex items-center py-20 lg:py-24">
         <div className="w-full">
           {/* Main Hero Grid */}
@@ -24,12 +23,8 @@ export function PortfolioContent({ dictionary }: { dictionary: Dictionary }) {
                     <span className="absolute inline-flex size-full animate-ping rounded-full bg-primary-500 opacity-60 motion-reduce:animate-none" />
                     <span className="relative size-2 rounded-full bg-primary-600" />
                   </span>
-                  {/* {dictionary.ui.available} */}
                   Based in Kuala Lumpur, Malaysia
                 </div>
-                {/* <p className="eyebrow mb-5">
-                  Hello, I&apos;m {resumeData.personal.name}
-                </p> */}
                 <h1 className="max-w-5xl text-balance text-[clamp(3.7rem,10vw,8.8rem)] font-black leading-[0.82] tracking-[-0.065em] text-zinc-950 dark:text-white">
                   Software{" "}
                   <span className="font-display font-semibold italic text-primary-600">
@@ -47,6 +42,7 @@ export function PortfolioContent({ dictionary }: { dictionary: Dictionary }) {
                   <Button
                     href={resumeData.personal.resume}
                     target="_blank"
+                    rel="noreferrer"
                     variant="secondary"
                   >
                     <FileText size={17} />
@@ -69,14 +65,13 @@ export function PortfolioContent({ dictionary }: { dictionary: Dictionary }) {
                 <div className="relative aspect-2.5/3 w-full overflow-hidden rounded-4xl border-2 border-primary-400/50 bg-zinc-950 p-2 shadow-2xl">
                   {/* Inner screen */}
                   <div className="relative size-full overflow-hidden rounded-[1.6rem] border border-white/5 bg-zinc-900">
-                    <Image
+                    <ExportedImage
                       src="/images/profile-picture.jpeg"
                       alt={resumeData.personal.name}
                       fill
                       className="object-cover object-bottom"
                       priority
                       sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-                      unoptimized
                     />
 
                     {/* Subtle glass / anti-glare overlay */}
@@ -97,7 +92,6 @@ export function PortfolioContent({ dictionary }: { dictionary: Dictionary }) {
       <About dictionary={dictionary} />
       <Skills dictionary={dictionary} />
       <Projects dictionary={dictionary} />
-      {/* <Activity dictionary={dictionary} /> */}
       <Contact dictionary={dictionary} />
     </>
   );

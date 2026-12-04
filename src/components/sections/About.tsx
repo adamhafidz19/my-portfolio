@@ -1,4 +1,4 @@
-import Image from "next/image";
+import ExportedImage from "next-image-export-optimizer";
 import type { Dictionary } from "@/dictionaries";
 import { resumeData } from "@/data/resumeData";
 import { SectionHeading } from "@/components/ui/SectionHeading";
@@ -36,14 +36,13 @@ export function About({ dictionary }: { dictionary: Dictionary }) {
                 className="absolute -inset-3/4 animate-border-spin bg-[conic-gradient(from_0deg,transparent_0deg,var(--color-primary-300)_70deg,var(--color-primary-600)_125deg,transparent_205deg)] motion-reduce:animate-none"
               />
               <div className="relative overflow-hidden rounded-[calc(2rem-2px)] bg-zinc-100 dark:bg-zinc-900">
-                <Image
+                <ExportedImage
                   src="/images/about-me.jpeg"
                   alt={resumeData.personal.name}
                   width={700}
                   height={850}
                   sizes="(max-width: 640px) calc(100vw - 2.5rem), (max-width: 1024px) 28rem, 36vw"
                   className="aspect-4/5 w-full object-cover"
-                  unoptimized
                 />
               </div>
             </div>

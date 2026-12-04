@@ -5,7 +5,7 @@ import { ExternalLink, Github, ChevronLeft, ChevronRight } from "lucide-react";
 import type { Dictionary } from "@/dictionaries";
 import { resumeData } from "@/data/resumeData";
 import { SectionHeading } from "@/components/ui/SectionHeading";
-import Image from "next/image";
+import ExportedImage from "next-image-export-optimizer";
 import Link from "next/link";
 
 export function Projects({ dictionary }: { dictionary: Dictionary }) {
@@ -103,7 +103,7 @@ export function Projects({ dictionary }: { dictionary: Dictionary }) {
                   <div className="absolute inset-0 bg-linear-to-br from-zinc-200 via-primary-100/60 to-zinc-300 dark:from-zinc-700 dark:to-zinc-900" />
 
                   {project.image && (
-                    <Image
+                    <ExportedImage
                       src={project.image}
                       alt={project.title}
                       fill
@@ -193,15 +193,20 @@ export function Projects({ dictionary }: { dictionary: Dictionary }) {
               {Array.from({ length: totalPages }).map((_, index) => (
                 <button
                   key={index}
+                  type="button"
                   onClick={() => scrollToPage(index)}
                   aria-label={`Go to page ${index + 1}`}
                   aria-current={activePage === index ? "true" : undefined}
-                  className={`h-1.5 rounded-full transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 ${
-                    activePage === index
-                      ? "w-6 bg-primary-600 dark:bg-primary-500"
-                      : "w-1.5 bg-zinc-300 hover:bg-zinc-400 dark:bg-zinc-700 dark:hover:bg-zinc-500"
-                  }`}
-                />
+                  className="grid h-6 w-6 place-items-center rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500"
+                >
+                  <span
+                    className={`block h-1.5 rounded-full transition-all duration-300 ${
+                      activePage === index
+                        ? "w-6 bg-primary-600 dark:bg-primary-500"
+                        : "w-1.5 bg-zinc-300 hover:bg-zinc-400 dark:bg-zinc-700 dark:hover:bg-zinc-500"
+                    }`}
+                  />
+                </button>
               ))}
             </div>
 

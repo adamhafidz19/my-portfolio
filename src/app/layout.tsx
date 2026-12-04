@@ -1,8 +1,12 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
-import { DotGrid } from "@/components/ui/DotGrid";
+import { DotGridBackground } from "@/components/DotGridBackground";
 import { ThemeProvider } from "@/components/ui/ThemeProvider";
 import "./globals.css";
+import { Inter } from "next/font/google";
+import { cn } from "@/lib/utils";
+
+const inter = Inter({ subsets: ["latin"], variable: "--font-sans" });
 
 export const metadata: Metadata = {
   title: {
@@ -14,16 +18,31 @@ export const metadata: Metadata = {
     shortcut: "/images/title-logo.png",
     apple: "/images/title-logo.png",
   },
-  description: "Software Engineer building accessible public digital services with React, Next.js, TypeScript, and Tailwind CSS.",
+  description:
+    "Software Engineer building accessible public digital services with React, Next.js, TypeScript, and Tailwind CSS.",
 };
 
-export default function RootLayout({ children }: Readonly<{ children: ReactNode }>) {
+export default function RootLayout({
+  children,
+}: Readonly<{ children: ReactNode }>) {
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html
+      lang="en"
+      suppressHydrationWarning
+      className={cn("font-sans", inter.variable)}
+    >
       <body className="font-sans antialiased">
-        <ThemeProvider attribute="class" defaultTheme="system" enableSystem disableTransitionOnChange>
-          <div className="pointer-events-none fixed inset-0 z-0 opacity-75" aria-hidden="true">
-            <DotGrid activeColor="#C2185B" baseColor="#D9B8C6" darkBaseColor="#121212" />
+        <ThemeProvider
+          attribute="class"
+          defaultTheme="system"
+          enableSystem
+          disableTransitionOnChange
+        >
+          <div
+            className="pointer-events-none fixed inset-x-0 top-0 z-0 h-lvh"
+            aria-hidden="true"
+          >
+            <DotGridBackground />
           </div>
           <div className="relative z-10 min-h-screen">{children}</div>
         </ThemeProvider>

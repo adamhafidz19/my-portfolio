@@ -16,15 +16,9 @@
     "contact": "Ideas into Digital Experiences"
   },
   "ui": {
-    "viewProject": "View project",
-    "viewSource": "Source code",
-    "present": "Present",
     "getInTouch": "Get in touch",
     "downloadResume": "View resume",
-    "callMe": "Call me",
     "switchLanguage": "Tukar ke Bahasa Melayu",
-    "toggleTheme": "Toggle color theme",
-    "available": "Open to frontend opportunities",
-    "projectContribution": "Key contribution"
+    "toggleTheme": "Toggle color theme"
   }
 }

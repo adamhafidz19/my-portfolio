@@ -1,12 +1,12 @@
 "use client";
 
-import { FileText, Menu, X } from "lucide-react";
-import Image from "next/image";
+import { Menu, X } from "lucide-react";
+import ExportedImage from "next-image-export-optimizer";
 import Link from "next/link";
 import { useState } from "react";
 import type { Dictionary, Locale } from "@/dictionaries";
 import { resumeData } from "@/data/resumeData";
-import { LangSwitch } from "@/components/ui/LangSwitch";
+// import { LangSwitch } from "@/components/ui/LangSwitch";
 import { ThemeToggle } from "@/components/ui/ThemeToggle";
 
 type NavbarProps = {
@@ -36,6 +36,7 @@ export function Navbar({
       >
         <Link
           href={homeHref}
+          prefetch={false}
           className="flex items-center gap-3"
           onClick={() => setOpen(false)}
         >
@@ -45,26 +46,16 @@ export function Navbar({
 
             {/* Bright neon border */}
             <div className="relative size-full rounded-xl bg-linear-to-br from-pink-300 via-fuchsia-900 to-primary-700 p-[1.5px] shadow-[0_0_10px_rgba(236,72,153,0.8),0_0_20px_rgba(217,70,239,0.45)]">
-              <Image
+              <ExportedImage
                 src="/images/logo.jpg"
                 alt={`${resumeData.personal.name} logo`}
                 width={40}
                 height={40}
-                priority
-                unoptimized
-                className="size-full rounded-[0.65rem] object-cover"
+                // priority
+                className="size-full rounded-4xl object-cover"
               />
             </div>
           </div>
-          {/* <Image
-            src="/logo.jpg"
-            alt={`${resumeData.personal.name} logo`}
-            width={40}
-            height={40}
-            priority
-            unoptimized
-            className="size-10 rounded-xl object-cover border border-primary-600/40 shadow-2xl"
-          /> */}
           <span className="hidden sm:block">
             <span className="block text-lg font-bold tracking-tight">
               {resumeData.personal.name}
@@ -80,6 +71,7 @@ export function Navbar({
             <Link
               key={id}
               href={`${homeHref}#${id}`}
+              prefetch={false}
               className="font-mono text-sm font-extrabold uppercase tracking-wider text-zinc-600 transition hover:text-primary-600 dark:text-zinc-300"
             >
               {label}
@@ -88,14 +80,14 @@ export function Navbar({
         </div>
 
         <div className="flex items-center gap-2">
-          <a
+          {/* <a
             href={resumeData.personal.resume}
             target="_blank"
             className="hidden h-10 items-center gap-1.5 rounded-xl bg-zinc-950 px-4 text-sm font-semibold text-white transition hover:bg-primary-600 sm:flex dark:bg-white dark:text-zinc-950 dark:hover:bg-primary-500 dark:hover:text-white"
           >
             <FileText size={16} /> {dictionary.ui.downloadResume}
-          </a>
-          <LangSwitch locale={locale} label={dictionary.ui.switchLanguage} />
+          </a> */}
+          {/* <LangSwitch locale={locale} label={dictionary.ui.switchLanguage} /> */}
           <ThemeToggle label={dictionary.ui.toggleTheme} />
           <button
             type="button"
@@ -115,6 +107,7 @@ export function Navbar({
             <Link
               key={id}
               href={`${homeHref}#${id}`}
+              prefetch={false}
               onClick={() => setOpen(false)}
               className="block rounded-xl px-3 py-3 text-sm font-medium hover:bg-primary-100 hover:text-primary-700 dark:hover:bg-primary-950 dark:hover:text-primary-300"
             >

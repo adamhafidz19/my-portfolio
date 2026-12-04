@@ -34,7 +34,6 @@ export function Skills({ dictionary }: { dictionary: Dictionary }) {
                   <div className="grid size-11 place-items-center rounded-2xl bg-primary-50 text-primary-600 dark:bg-primary-950/50">
                     <Icon size={21} />
                   </div>
-                  {/* <span className="font-display text-3xl text-primary-600/20">0{index + 1}</span> */}
                 </div>
                 <h3 className="mt-6 text-lg font-bold text-zinc-950 dark:text-white">
                   {skill.group}
